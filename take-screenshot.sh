@@ -5,5 +5,6 @@ mkdir -p "$DIR"
 
 FILE="$DIR/screenshot-$(date +"%Y-%m-%d_%H-%M-%S").png"
 
-grimshot savecopy area "$FILE"
-notify-send "Screenshot saved" "$FILE"
+if grimshot savecopy area "$FILE"; then
+    notify-send "Screenshot saved" "$FILE"
+fi
