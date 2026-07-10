@@ -31,36 +31,12 @@ To use these scripts, you can either:
 
 ### take-screenshot.sh
 
-Takes a screenshot of a selected area using slurp (for selection) and grim (for capture), saves it to `~/Pictures/Screenshots` with a timestamped filename. Notifies the user upon completion.
+Takes a screenshot in one of three modes, saves it to `~/Pictures/Screenshots` with a timestamped filename, copies it to the clipboard, and notifies the user upon completion.
 
-Requires: grim, slurp, wl-clipboard (for Hyprland)
+Usage: `take-screenshot.sh [region|window|full]` (defaults to `region`)
 
-### copy-screenshot.sh
+- `region` (default): select an area with slurp and capture it with grim.
+- `window`: capture the currently focused window (via hyprctl).
+- `full`: capture the entire screen with grim.
 
-Takes a screenshot of a selected area using slurp and grim, copies it directly to the clipboard for pasting with Ctrl+V. Notifies the user upon completion.
-
-Requires: grim, slurp, wl-clipboard (for Hyprland)
-
-### take-window-screenshot.sh
-
-Lists all open windows across workspaces using rofi (showing workspace, title, and address), allows selection. If the selected window is on a different workspace, temporarily switches to that workspace, focuses the window, captures it, and switches back. Saves to `~/Pictures/Screenshots` with a timestamped filename. Notifies the user upon completion.
-
-Requires: grim, hyprctl, jq, wl-clipboard (for Hyprland)
-
-### copy-window-screenshot.sh
-
-Lists all open windows across workspaces using rofi (showing workspace, title, and address), allows selection. If the selected window is on a different workspace, temporarily switches to that workspace, focuses the window, captures it, and switches back. Copies to the clipboard for pasting with Ctrl+V. Notifies the user upon completion.
-
-Requires: grim, hyprctl, jq, wl-clipboard (for Hyprland)
-
-### take-screen-screenshot.sh
-
-Takes a screenshot of the entire screen (all outputs) using grim and saves it to `~/Pictures/Screenshots` with a timestamped filename. Notifies the user upon completion.
-
-Requires: grim, wl-clipboard (for Hyprland)
-
-### copy-screen-screenshot.sh
-
-Takes a screenshot of the entire screen (all outputs) using grim and copies it directly to the clipboard for pasting with Ctrl+V. Notifies the user upon completion.
-
-Requires: grim, wl-clipboard (for Hyprland)
+Requires: grim, slurp, hyprctl, jq, wl-clipboard (for Hyprland)
