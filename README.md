@@ -31,9 +31,15 @@ To use these scripts, you can either:
 
 ### take-screenshot.sh
 
-Takes a screenshot of a selected area using slurp (for selection) and grim (for capture), saves it to `~/Pictures/Screenshots` with a timestamped filename. Notifies the user upon completion.
+Takes a screenshot in one of three modes, saves it to `~/Pictures/Screenshots` with a timestamped filename, copies it to the clipboard, and notifies the user upon completion.
 
-Requires: grim, slurp, wl-clipboard (for Hyprland)
+Usage: `take-screenshot.sh [region|window|full]` (defaults to `region`)
+
+- `region` (default): select an area with slurp and capture it with grim.
+- `window`: capture the currently focused window (via hyprctl).
+- `full`: capture the entire screen with grim.
+
+Requires: grim, slurp, hyprctl, jq, wl-clipboard (for Hyprland)
 
 ### copy-screenshot.sh
 
